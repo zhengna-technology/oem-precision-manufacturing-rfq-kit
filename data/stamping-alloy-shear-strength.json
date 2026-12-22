@@ -1,0 +1,72 @@
+{
+  "reference": "Engineering handbook nominal shear-strength ranges for initial stamping press tonnage sizing. Always confirm actual temper and tensile values against certified mill test reports (MTR) and progressive die tryout.",
+  "units": {
+    "shear_strength": "MPa",
+    "recommended_clearance_per_side": "fraction_of_thickness"
+  },
+  "alloys": [
+    {
+      "code": "SPCC_DC01",
+      "name": "Cold-Rolled Carbon Steel (SPCC / DC01)",
+      "shear_mpa_typical": 260,
+      "shear_mpa_range": [230, 290],
+      "clearance_per_side_pct": [0.06, 0.08]
+    },
+    {
+      "code": "Q235_A36",
+      "name": "Hot-Rolled Structural Steel (Q235B / A36)",
+      "shear_mpa_typical": 330,
+      "shear_mpa_range": [300, 370],
+      "clearance_per_side_pct": [0.08, 0.10]
+    },
+    {
+      "code": "SUS304",
+      "name": "Austenitic Stainless Steel (SUS304 / 304)",
+      "shear_mpa_typical": 480,
+      "shear_mpa_range": [440, 520],
+      "clearance_per_side_pct": [0.06, 0.08]
+    },
+    {
+      "code": "SUS301_FH",
+      "name": "Full-Hard Spring Stainless (SUS301 HV 430-500)",
+      "shear_mpa_typical": 760,
+      "shear_mpa_range": [680, 850],
+      "clearance_per_side_pct": [0.06, 0.08]
+    },
+    {
+      "code": "AL5052_H32",
+      "name": "Aluminum Alloy (5052-H32)",
+      "shear_mpa_typical": 140,
+      "shear_mpa_range": [125, 160],
+      "clearance_per_side_pct": [0.04, 0.06]
+    },
+    {
+      "code": "AL6061_T6",
+      "name": "Structural Aluminum (6061-T6)",
+      "shear_mpa_typical": 205,
+      "shear_mpa_range": [190, 225],
+      "clearance_per_side_pct": [0.05, 0.07]
+    },
+    {
+      "code": "C11000_CU",
+      "name": "Electrolytic Tough Pitch Copper (C11000 / T2)",
+      "shear_mpa_typical": 180,
+      "shear_mpa_range": [155, 210],
+      "clearance_per_side_pct": [0.04, 0.06]
+    },
+    {
+      "code": "C2680_BRASS",
+      "name": "Cartridge / Yellow Brass (C2680 / C26000)",
+      "shear_mpa_typical": 240,
+      "shear_mpa_range": [210, 280],
+      "clearance_per_side_pct": [0.04, 0.06]
+    },
+    {
+      "code": "65MN_SPRING",
+      "name": "Annealed Spring Steel (65Mn / C75S)",
+      "shear_mpa_typical": 520,
+      "shear_mpa_range": [460, 580],
+      "clearance_per_side_pct": [0.06, 0.08]
+    }
+  ]
+}

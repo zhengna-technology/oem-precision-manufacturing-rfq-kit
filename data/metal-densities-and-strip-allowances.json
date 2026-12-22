@@ -1,0 +1,17 @@
+{
+  "reference": "Engineering reference densities and progressive die strip carrier/bridge allowance guidelines.",
+  "materials": [
+    { "code": "CARBON_STEEL", "name": "Carbon & Spring Steel (SPCC / Q235 / 65Mn)", "density_g_cm3": 7.85 },
+    { "code": "STAINLESS_STEEL", "name": "Stainless Steel (SUS304 / SUS316L / SUS301)", "density_g_cm3": 7.93 },
+    { "code": "COPPER_C11000", "name": "Electrolytic Copper (C11000 / C10200)", "density_g_cm3": 8.96 },
+    { "code": "BRASS_C2680", "name": "Yellow Brass (C2680 / C36000)", "density_g_cm3": 8.50 },
+    { "code": "PHOSPHOR_BRONZE", "name": "Phosphor Bronze (C5191)", "density_g_cm3": 8.80 },
+    { "code": "ALUMINUM", "name": "Aluminum Alloys (1050 / 3003 / 5052 / 6061)", "density_g_cm3": 2.70 }
+  ],
+  "carrier_web_guidelines": [
+    { "thickness_range_mm": "0.15 - 0.50", "recommended_min_web_mm": "1.2 - 1.5", "note": "Keep pilot carrier stiff enough for high-speed SPM feeding" },
+    { "thickness_range_mm": "> 0.50 - 1.50", "recommended_min_web_mm": "1.5 - 2.2", "note": "1.2x - 1.5x thickness minimum edge & bridge margin" },
+    { "thickness_range_mm": "> 1.50 - 3.00", "recommended_min_web_mm": "2.2 - 4.0", "note": "Use dual-side or center carrier on asymmetric bends" },
+    { "thickness_range_mm": "> 3.00 - 6.00", "recommended_min_web_mm": "4.0 - 7.5", "note": "Heavy structural gauge; verify pilot engagement and scrap chop" }
+  ]
+}

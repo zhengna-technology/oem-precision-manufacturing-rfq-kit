@@ -1,6 +1,6 @@
 # OEM Precision Manufacturing RFQ & Tolerance Toolkit
 
-MIT-licensed reference datasets, zero-dependency Python CLI, and engineering RFQ checklists for mechanical designers and B2B sourcing teams—covering **ISO 2768-1 / ISO 2768-2** general tolerances, **OEM CAD/2D drawing readiness**, and **custom spring operating-point RFQs**.
+MIT-licensed reference datasets, zero-dependency Python CLI utilities, and engineering RFQ checklists for mechanical designers and B2B sourcing teams—covering **ISO 2768-1 / ISO 2768-2** general tolerances, **progressive die stamping press tonnage**, **strip layout material utilization**, **OEM CAD/2D drawing readiness**, and **custom spring operating-point RFQs**.
 
 Maintained by **[Zhengna Technology](https://www.zenatc.com/)** (`Zhejiang Zhengna Technology Co., Ltd.`, est. 1990).
 
@@ -8,35 +8,48 @@ Maintained by **[Zhengna Technology](https://www.zenatc.com/)** (`Zhejiang Zheng
 
 ## Contents
 
-- `data/iso-2768-1-linear-tolerances.json` — Standardized permissible deviations for untoleranced linear dimensions (`f`, `m`, `c`, `v`) and broken edges/external radii (`0.5–4000 mm`).
+### Reference Datasets (`data/`)
+- `data/iso-2768-1-linear-tolerances.json` — Permissible deviations for untoleranced linear dimensions (`f`, `m`, `c`, `v`) and external radii / chamfer heights (`0.5–4000 mm`).
 - `data/iso-2768-2-geometrical-tolerances.json` — Straightness/flatness, perpendicularity, symmetry, and circular runout limits (`H`, `K`, `L`).
-- `cli/iso2768_lookup.py` — Zero-dependency Python 3 CLI and importable module for quick tolerance lookups.
+- `data/stamping-alloy-shear-strength.json` — Nominal engineering handbook shear-strength ranges (`MPa`) and recommended die clearances for steel, stainless, aluminum, copper, brass, and spring steel.
+- `data/metal-densities-and-strip-allowances.json` — Standard alloy densities (`g/cm³`) and progressive die carrier web margin guidelines.
+
+### Python 3 CLI Utilities (`cli/`, standard library only)
+- `cli/iso2768_lookup.py` — Look up ISO 2768-1 & ISO 2768-2 tolerances for any nominal dimension.
+- `cli/stamping_tonnage.py` — Estimate cutting force (`kN` / metric tons), stripping allowance, and safety-factored press tonnage (`25T–630T`).
+- `cli/strip_utilization.py` — Compute progressive die strip material utilization (`%`), skeleton scrap (`%`), and gross/net/scrap coil mass per `1,000` parts (`kg`).
+
+### Engineering Checklists (`checklists/`)
 - `checklists/oem-rfq-drawing-checklist.md` — 12-point pre-quote CAD, GD&T, material, plating, and PPAP readiness checklist.
 - `checklists/custom-spring-load-working-height-checklist.md` — 11-point spring RFQ checklist (`F1/L1`, `F2/L2`, `M1/A1`, preload, datums, and FAI aligned with `ISO 26909:2009` & `ISO 16249:2013`).
 
-## Quick Start (Python CLI)
-
-Requires Python 3.9+ (standard library only, no external dependencies):
+## Quick Start (Python 3.9+, Zero External Dependencies)
 
 ```bash
-# Look up ISO 2768-mK for a 25 mm nominal dimension
+# 1. ISO 2768-mK / fH lookup
 python cli/iso2768_lookup.py --length 25 --linear-class m --geo-class K
-
-# Look up ISO 2768-fH in JSON format for CAD/DFM automation scripts
 python cli/iso2768_lookup.py --length 85 --linear-class f --geo-class H --json
+
+# 2. Progressive stamping press tonnage estimate (SUS304, 240 mm perimeter, 1.5 mm thick)
+python cli/stamping_tonnage.py --alloy SUS304 --perimeter 240 --thickness 1.5
+
+# 3. Strip layout material utilization & coil weight (C11000 copper, 2-out)
+python cli/strip_utilization.py --part-area 1500 --strip-width 90 --pitch 50 --thickness 2.0 --alloy COPPER_C11000 --parts-per-pitch 2
 ```
 
-Run the included unit test suite:
+Run the complete unit test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Interactive Web Utilities (No Install Required)
+## Interactive Browser Tools (No Install Required)
 
 - [ISO 2768-mK / fH Tolerance Calculator](https://www.zenatc.com/tools/iso-2768-tolerance-calculator/)
-- [OEM RFQ Drawing & DFM Readiness Checklist](https://www.zenatc.com/tools/oem-rfq-drawing-checklist/)
+- [Progressive Stamping Press Tonnage Calculator](https://www.zenatc.com/tools/stamping-tonnage-calculator/)
+- [Strip Layout & Material Utilization Calculator](https://www.zenatc.com/tools/strip-material-utilization-calculator/)
 - [Manufacturing Process Selector (CNC vs. Swiss vs. Stamping vs. Insert Molding)](https://www.zenatc.com/tools/manufacturing-process-selector/)
+- [OEM RFQ Drawing & DFM Readiness Checklist](https://www.zenatc.com/tools/oem-rfq-drawing-checklist/)
 - [Custom Spring Load, Working Height and Rate RFQ Guide](https://www.zenatc.com/resources/custom-spring-load-working-height-rate-rfq-guide/)
 
 ## Maintainer Entity
