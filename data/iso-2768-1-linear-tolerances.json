@@ -1,0 +1,21 @@
+{
+  "standard": "ISO 2768-1",
+  "description": "General tolerances for linear dimensions and external radii / chamfer heights without individual tolerance indications (mm).",
+  "units": "mm",
+  "linear_classes": ["f", "m", "c", "v"],
+  "linear_dimensions": [
+    { "min_inclusive": 0.5, "max_inclusive": 3.0, "f": 0.05, "m": 0.10, "c": 0.20, "v": null },
+    { "min_exclusive": 3.0, "max_inclusive": 6.0, "f": 0.05, "m": 0.10, "c": 0.30, "v": 0.50 },
+    { "min_exclusive": 6.0, "max_inclusive": 30.0, "f": 0.10, "m": 0.20, "c": 0.50, "v": 1.00 },
+    { "min_exclusive": 30.0, "max_inclusive": 120.0, "f": 0.15, "m": 0.30, "c": 0.80, "v": 1.50 },
+    { "min_exclusive": 120.0, "max_inclusive": 400.0, "f": 0.20, "m": 0.50, "c": 1.20, "v": 2.50 },
+    { "min_exclusive": 400.0, "max_inclusive": 1000.0, "f": 0.30, "m": 0.80, "c": 2.00, "v": 4.00 },
+    { "min_exclusive": 1000.0, "max_inclusive": 2000.0, "f": 0.50, "m": 1.20, "c": 3.00, "v": 6.00 },
+    { "min_exclusive": 2000.0, "max_inclusive": 4000.0, "f": null, "m": 2.00, "c": 4.00, "v": 8.00 }
+  ],
+  "external_radii_and_chamfer_heights": [
+    { "min_inclusive": 0.5, "max_inclusive": 3.0, "f": 0.20, "m": 0.20, "c": 0.40, "v": 0.40 },
+    { "min_exclusive": 3.0, "max_inclusive": 6.0, "f": 0.50, "m": 0.50, "c": 1.00, "v": 1.00 },
+    { "min_exclusive": 6.0, "max_inclusive": 4000.0, "f": 1.00, "m": 1.00, "c": 2.00, "v": 2.00 }
+  ]
+}

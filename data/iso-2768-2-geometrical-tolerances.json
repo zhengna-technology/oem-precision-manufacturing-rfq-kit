@@ -1,0 +1,31 @@
+{
+  "standard": "ISO 2768-2",
+  "description": "General geometrical tolerances for features without individual tolerance indications (mm).",
+  "units": "mm",
+  "geometric_classes": ["H", "K", "L"],
+  "straightness_and_flatness": [
+    { "min_inclusive": 0.5, "max_inclusive": 10.0, "H": 0.02, "K": 0.05, "L": 0.10 },
+    { "min_exclusive": 10.0, "max_inclusive": 30.0, "H": 0.05, "K": 0.10, "L": 0.20 },
+    { "min_exclusive": 30.0, "max_inclusive": 100.0, "H": 0.10, "K": 0.20, "L": 0.40 },
+    { "min_exclusive": 100.0, "max_inclusive": 300.0, "H": 0.20, "K": 0.40, "L": 0.80 },
+    { "min_exclusive": 300.0, "max_inclusive": 1000.0, "H": 0.30, "K": 0.60, "L": 1.20 },
+    { "min_exclusive": 1000.0, "max_inclusive": 4000.0, "H": 0.40, "K": 0.80, "L": 1.60 }
+  ],
+  "perpendicularity": [
+    { "min_inclusive": 0.5, "max_inclusive": 100.0, "H": 0.20, "K": 0.40, "L": 0.60 },
+    { "min_exclusive": 100.0, "max_inclusive": 300.0, "H": 0.30, "K": 0.60, "L": 1.00 },
+    { "min_exclusive": 300.0, "max_inclusive": 1000.0, "H": 0.40, "K": 0.80, "L": 1.50 },
+    { "min_exclusive": 1000.0, "max_inclusive": 4000.0, "H": 0.50, "K": 1.00, "L": 2.00 }
+  ],
+  "symmetry": [
+    { "min_inclusive": 0.5, "max_inclusive": 100.0, "H": 0.50, "K": 0.60, "L": 0.60 },
+    { "min_exclusive": 100.0, "max_inclusive": 300.0, "H": 0.50, "K": 0.60, "L": 1.00 },
+    { "min_exclusive": 300.0, "max_inclusive": 1000.0, "H": 0.50, "K": 0.80, "L": 1.50 },
+    { "min_exclusive": 1000.0, "max_inclusive": 4000.0, "H": 0.50, "K": 1.00, "L": 2.00 }
+  ],
+  "circular_runout": {
+    "H": 0.10,
+    "K": 0.20,
+    "L": 0.50
+  }
+}
