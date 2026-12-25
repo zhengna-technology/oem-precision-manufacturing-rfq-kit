@@ -13,11 +13,13 @@ Maintained by **[Zhengna Technology](https://www.zenatc.com/)** (`Zhejiang Zheng
 - `data/iso-2768-2-geometrical-tolerances.json` — Straightness/flatness, perpendicularity, symmetry, and circular runout limits (`H`, `K`, `L`).
 - `data/stamping-alloy-shear-strength.json` — Nominal engineering handbook shear-strength ranges (`MPa`) and recommended die clearances for steel, stainless, aluminum, copper, brass, and spring steel.
 - `data/metal-densities-and-strip-allowances.json` — Standard alloy densities (`g/cm³`) and progressive die carrier web margin guidelines.
+- `data/ista-1a-drop-test-heights.json` — Public ISTA 1A / ASTM D5276 weight-indexed free-fall drop height brackets (`0.45–68.04 kg`) and 10-point corner-edge-face sequence.
 
 ### Python 3 CLI Utilities (`cli/`, standard library only)
 - `cli/iso2768_lookup.py` — Look up ISO 2768-1 & ISO 2768-2 tolerances for any nominal dimension.
 - `cli/stamping_tonnage.py` — Estimate cutting force (`kN` / metric tons), stripping allowance, and safety-factored press tonnage (`25T–630T`).
 - `cli/strip_utilization.py` — Compute progressive die strip material utilization (`%`), skeleton scrap (`%`), and gross/net/scrap coil mass per `1,000` parts (`kg`).
+- `cli/packaging_drop_test.py` — Compute ISTA 1A 10-point drop height (`cm`/`in`) and static ocean-freight stacking compression load (`kg`/`N`).
 
 ### Engineering Checklists (`checklists/`)
 - `checklists/oem-rfq-drawing-checklist.md` — 12-point pre-quote CAD, GD&T, material, plating, and PPAP readiness checklist.
@@ -35,6 +37,9 @@ python cli/stamping_tonnage.py --alloy SUS304 --perimeter 240 --thickness 1.5
 
 # 3. Strip layout material utilization & coil weight (C11000 copper, 2-out)
 python cli/strip_utilization.py --part-area 1500 --strip-width 90 --pitch 50 --thickness 2.0 --alloy COPPER_C11000 --parts-per-pitch 2
+
+# 4. ISTA 1A export packaging drop height & ocean stacking compression load (12 kg carton, 5-tier stack)
+python cli/packaging_drop_test.py --weight-kg 12.0 --tiers 5 --env-factor 1.35
 ```
 
 Run the complete unit test suite:
@@ -50,6 +55,7 @@ python -m unittest discover -s tests -v
 - [Strip Layout & Material Utilization Calculator](https://www.zenatc.com/tools/strip-material-utilization-calculator/)
 - [Manufacturing Process Selector (CNC vs. Swiss vs. Stamping vs. Insert Molding)](https://www.zenatc.com/tools/manufacturing-process-selector/)
 - [OEM RFQ Drawing & DFM Readiness Checklist](https://www.zenatc.com/tools/oem-rfq-drawing-checklist/)
+- [ISTA 1A Export Packaging Drop-Test & Stacking Compression Calculator](https://www.zenatc.com/tools/export-packaging-drop-test-calculator/)
 - [Custom Spring Load, Working Height and Rate RFQ Guide](https://www.zenatc.com/resources/custom-spring-load-working-height-rate-rfq-guide/)
 
 ## Maintainer Entity
